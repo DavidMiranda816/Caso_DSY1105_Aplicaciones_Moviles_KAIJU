@@ -44,6 +44,13 @@ class SesionViewModelSpec : FunSpec({
         }
     }
 
+    test("Vendedor no puede acceder a productos"){
+        val sesion = SesionViewModel()
+        val vendedor = Usuario(10,"vendedor@ejemplo.cl", "vendedor", Rol.VENDEDOR)
+
+        sesion.puedeGestionarProductos(vendedor) shouldBe false
+    }
+
     test("Una cuenta de Veterinaria o un perfil desconocido no abre una sesión en Kaiju") {
         val sesion = SesionViewModel()
         listOf("CLIENTE", "OTRO").forEach { codigo ->
