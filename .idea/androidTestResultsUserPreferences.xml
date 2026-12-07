@@ -29,6 +29,19 @@
             </AndroidTestResultsTableState>
           </value>
         </entry>
+        <entry key="-341216319">
+          <value>
+            <AndroidTestResultsTableState>
+              <option name="preferredColumnWidths">
+                <map>
+                  <entry key="Duration" value="109" />
+                  <entry key="TECNO TECNO KN3" value="138" />
+                  <entry key="Tests" value="379" />
+                </map>
+              </option>
+            </AndroidTestResultsTableState>
+          </value>
+        </entry>
         <entry key="-294441114">
           <value>
             <AndroidTestResultsTableState>

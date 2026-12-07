@@ -48,6 +48,7 @@ class UsuariosViewModel(
             mostrarError("Completa todos los campos. La contraseña debe tener al menos 8 caracteres")
             return
         }
+
         modificar(token, alGuardar) {
             repository.crear(token, nombre.trim(), correo.trim(), password, rol)
         }
