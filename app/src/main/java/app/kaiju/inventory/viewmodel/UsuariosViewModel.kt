@@ -87,7 +87,7 @@ class UsuariosViewModel(
                 onFailure = { error ->
                     val mensaje = when (error) {
                         is HttpException -> when (error.code()) {
-                            400 -> "Revisa el nombre, el correo y la contraseña"
+                            400 -> "Revisa el correo y la contraseña"
                             401 -> "La sesión venció. Vuelve a iniciar sesión"
                             403 -> "Tu cuenta no tiene permiso para gestionar usuarios"
                             409 -> "El correo ya está registrado"
