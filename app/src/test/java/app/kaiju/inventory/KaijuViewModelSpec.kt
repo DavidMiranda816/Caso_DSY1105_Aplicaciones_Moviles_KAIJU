@@ -40,14 +40,12 @@ class KaijuViewModelSpec : FunSpec({
         val repo = InventarioRepository(FakeProductoDao(listOf(prodExistente)), FakeMovimientoDao())
         val viewModel = KaijuViewModel(repo)
 
-        // Formulario vacío debe ser inválido
         viewModel.validarFormulario().shouldBeFalse()
         val errores = viewModel.estadoFormulario.value.errores
         errores.errorSku.shouldNotBeNull()
         errores.errorNombre.shouldNotBeNull()
         errores.errorCategoria.shouldNotBeNull()
 
-        // Llenar campos con datos válidos
         viewModel.actualizarSku("NUEVO-SKU")
         viewModel.actualizarNombre("Polera Godzilla")
         viewModel.actualizarCategoria("Ropa")
@@ -62,7 +60,7 @@ class KaijuViewModelSpec : FunSpec({
         val repo = InventarioRepository(FakeProductoDao(listOf(prodExistente)), FakeMovimientoDao())
         val viewModel = KaijuViewModel(repo)
 
-        viewModel.actualizarSku("KAIJU-01") // SKU ya existe
+        viewModel.actualizarSku("KAIJU-01")
         viewModel.actualizarNombre("Polera")
         viewModel.actualizarCategoria("Ropa")
         viewModel.actualizarPrecio("1000")
@@ -111,5 +109,18 @@ class KaijuViewModelSpec : FunSpec({
 
         guardado.shouldBeTrue()
         viewModel.estadoFormulario.value.sku shouldBe ""
+    }
+
+    test("productosFiltrados filtra por texto y por categoría") {
+        val otro = prodExistente.copy(sku = "KAIJU-02", nombreProducto = "Taza Mothra", categoria = "Hogar")
+        val repo = InventarioRepository(FakeProductoDao(listOf(prodExistente, otro)), FakeMovimientoDao())
+        val viewModel = KaijuViewModel(repo)
+
+        viewModel.actualizarBusqueda("taza")
+        viewModel.productosFiltrados.value.map { it.sku } shouldBe listOf("KAIJU-02")
+
+        viewModel.actualizarBusqueda("")
+        viewModel.seleccionarCategoria("Ropa")
+        viewModel.productosFiltrados.value.map { it.sku } shouldBe listOf("KAIJU-01")
     }
 })

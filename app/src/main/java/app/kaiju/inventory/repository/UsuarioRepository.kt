@@ -13,7 +13,7 @@ class UsuarioRepository {
 
     suspend fun listar(token: String): Result<List<UsuarioResponse>> = ejecutar {
         usuarioService.listarUsuarios("Bearer $token")
-            .filter { it.activo && rolDesdeBackend(it.rol) != null }
+            .filter { rolDesdeBackend(it.rol) != null }
     }
 
     suspend fun crear(
@@ -34,8 +34,12 @@ class UsuarioRepository {
             usuarioService.actualizarUsuario("Bearer $token", id, UsuarioUpdateRequest(nombre, correo))
         }
 
-    suspend fun eliminar(token: String, id: Long): Result<Unit> = ejecutar {
+    suspend fun desactivar(token: String, id: Long): Result<Unit> = ejecutar {
         usuarioService.desactivarUsuario("Bearer $token", id)
+    }
+
+    suspend fun eliminar(token: String, id: Long): Result<Unit> = ejecutar {
+        usuarioService.eliminarUsuario("Bearer $token", id)
     }
 
     private inline fun <T> ejecutar(operacion: () -> T): Result<T> {

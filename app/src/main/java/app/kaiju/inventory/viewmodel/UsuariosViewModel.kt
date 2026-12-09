@@ -64,6 +64,10 @@ class UsuariosViewModel(
         }
     }
 
+    fun desactivar(token: String, id: Long) {
+        modificar(token, {}) { repository.desactivar(token, id) }
+    }
+
     fun eliminar(token: String, id: Long) {
         modificar(token, {}) { repository.eliminar(token, id) }
     }

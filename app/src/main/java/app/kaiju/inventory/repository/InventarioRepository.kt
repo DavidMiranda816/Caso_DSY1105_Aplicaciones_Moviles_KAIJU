@@ -33,7 +33,7 @@ class InventarioRepository(
     }
 
     suspend fun actualizar(producto: Producto) = productoDao.guardar(producto)
-    suspend fun eliminar(sku: String) = productoDao.darDeBaja(sku) // baja lógica
+    suspend fun eliminar(sku: String) = productoDao.darDeBaja(sku)
 
     suspend fun registrarMovimiento(
         sku: String, tipo: String, cantidad: Int,
@@ -72,6 +72,7 @@ class InventarioRepository(
             Movimiento(
                 codigoProducto = sku, tipo = tipo, cantidad = cantidad,
                 motivo = motivo, observacion = observacion, usuario = usuario,
+                stockResultante = nuevoStock,
                 fecha = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
             )
         )

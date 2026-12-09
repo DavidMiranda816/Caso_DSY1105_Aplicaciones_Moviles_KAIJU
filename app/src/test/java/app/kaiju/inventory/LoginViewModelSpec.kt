@@ -47,7 +47,8 @@ class LoginViewModelSpec : FunSpec({
 
         viewModel.iniciarSesion { true }
 
-        viewModel.errorLogin.value.mensajeError shouldBe "Por favor, completa todos los campos"
+        viewModel.errorLogin.value.errorCorreo shouldBe "Ingresa tu correo"
+        viewModel.errorLogin.value.errorContrasena shouldBe "Ingresa tu contraseña"
         viewModel.loginEstado.value.inicioCompletado.shouldBeFalse()
     }
 

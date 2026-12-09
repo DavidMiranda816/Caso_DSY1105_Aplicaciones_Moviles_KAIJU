@@ -58,13 +58,7 @@ fun PantallaMovimiento(
 
     val producto = productos.find { it.sku == estado.codigoProducto }
     val cantidadInt = estado.cantidad.toIntOrNull() ?: 0
-    val stockResultante = producto?.let {
-        when (estado.tipo) {
-            TipoMovimiento.ENTRADA -> it.stock + cantidadInt
-            TipoMovimiento.AJUSTE -> cantidadInt
-            else -> it.stock - cantidadInt
-        }
-    }
+    val stockResultante = viewModel.stockResultante.collectAsState().value
 
     val colorResultante by animateColorAsState(
         targetValue = when {
@@ -193,6 +187,9 @@ fun PantallaMovimiento(
                     )
                 }
             }
+            estado.errorTipo?.let {
+                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
 
             Spacer(Modifier.height(16.dp))
 
@@ -279,4 +276,4 @@ fun PantallaMovimiento(
             )
         }
     }
-}
+}

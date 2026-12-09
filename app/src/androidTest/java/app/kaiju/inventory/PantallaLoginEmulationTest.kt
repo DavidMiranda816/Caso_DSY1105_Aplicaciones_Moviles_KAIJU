@@ -33,6 +33,6 @@ class PantallaLoginEmulationTest {
 
         composeRule.onNodeWithText("Iniciar Sesión").performClick()
 
-        composeRule.onNodeWithText("Por favor, completa todos los campos").assertIsDisplayed()
+        composeRule.onNodeWithText("Ingresa tu correo").assertIsDisplayed()
     }
 }

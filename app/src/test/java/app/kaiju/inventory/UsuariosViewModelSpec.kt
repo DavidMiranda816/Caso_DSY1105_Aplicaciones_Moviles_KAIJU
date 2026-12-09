@@ -10,6 +10,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -92,5 +93,29 @@ class UsuariosViewModelSpec : FunSpec({
         viewModel.crear("token", "David", "david@kaiju.cl", "password123", Rol.ADMINISTRADOR) {}
 
         viewModel.uiState.value.error shouldBe "El correo ya está registrado"
+    }
+
+    test("desactivar llama al repositorio y recarga la lista") {
+        val repo = mockk<UsuarioRepository>()
+        coEvery { repo.desactivar("token", 2) } returns Result.success(Unit)
+        coEvery { repo.listar("token") } returns Result.success(listOf(userResp.copy(id = 2, activo = false)))
+
+        val viewModel = UsuariosViewModel(repo)
+        viewModel.desactivar("token", 2)
+
+        coVerify { repo.desactivar("token", 2) }
+        viewModel.uiState.value.usuarios.first().activo.shouldBeFalse()
+    }
+
+    test("eliminar llama al repositorio y el usuario deja de aparecer") {
+        val repo = mockk<UsuarioRepository>()
+        coEvery { repo.eliminar("token", 2) } returns Result.success(Unit)
+        coEvery { repo.listar("token") } returns Result.success(listOf(userResp))
+
+        val viewModel = UsuariosViewModel(repo)
+        viewModel.eliminar("token", 2)
+
+        coVerify { repo.eliminar("token", 2) }
+        viewModel.uiState.value.usuarios.none { it.id == 2L } shouldBe true
     }
 })

@@ -29,25 +29,32 @@ class LoginViewModel(
 
     fun alCambiarCorreo(correo: String) {
         _loginEstado.update { it.copy(correo = correo) }
-        _errorLogin.update { it.copy(mensajeError = null) }
+        _errorLogin.update { it.copy(errorCorreo = null, mensajeError = null) }
     }
 
     fun alCambiarContrasena(contrasena: String) {
         _loginEstado.update { it.copy(contrasena = contrasena) }
-        _errorLogin.update { it.copy(mensajeError = null) }
+        _errorLogin.update { it.copy(errorContrasena = null, mensajeError = null) }
     }
 
     fun iniciarSesion(alAutenticar: (LoginResponse) -> Boolean) {
         if (_estaCargando.value) return
         val estadoActual = _loginEstado.value
-        if (estadoActual.correo.isBlank() || estadoActual.contrasena.isBlank()) {
-            _errorLogin.update { it.copy(mensajeError = "Por favor, completa todos los campos") }
+        val correo = estadoActual.correo.trim()
+        val errorCorreo = when {
+            correo.isBlank() -> "Ingresa tu correo"
+            !correo.matches(Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) -> "Ingresa un correo válido"
+            else -> null
+        }
+        val errorContrasena = if (estadoActual.contrasena.isBlank()) "Ingresa tu contraseña" else null
+        if (errorCorreo != null || errorContrasena != null) {
+            _errorLogin.value = ErrorLogin(errorCorreo = errorCorreo, errorContrasena = errorContrasena)
             return
         }
         viewModelScope.launch {
             _estaCargando.value = true
             _errorLogin.update { it.copy(mensajeError = null) }
-            val resultado = authRepository.login(estadoActual.correo.trim(), estadoActual.contrasena)
+            val resultado = authRepository.login(correo, estadoActual.contrasena)
             val loginResponse = resultado.getOrNull()
             if (loginResponse != null && alAutenticar(loginResponse)) {
                 _loginEstado.update { it.copy(contrasena = "", inicioCompletado = true) }

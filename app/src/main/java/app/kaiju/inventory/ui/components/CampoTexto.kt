@@ -16,6 +16,7 @@ fun CampoTexto(
     modifier: Modifier = Modifier,
     icono: ImageVector? = null,
     esError: Boolean = false,
+    mensajeError: String? = null,
     transformacionVisual: VisualTransformation = VisualTransformation.None,
     opcionesTeclado: KeyboardOptions = KeyboardOptions.Default
 ) {
@@ -24,11 +25,12 @@ fun CampoTexto(
         onValueChange = alCambiarValor,
         label = { Text(etiqueta) },
         leadingIcon = icono?.let { { Icon(it, contentDescription = null) } },
-        isError = esError,
+        isError = esError || mensajeError != null,
+        supportingText = mensajeError?.let { { Text(it) } },
         singleLine = true,
         visualTransformation = transformacionVisual,
         keyboardOptions = opcionesTeclado,
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium
     )
-}
+}

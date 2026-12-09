@@ -55,6 +55,7 @@ fun PantallaUsuarios(
     val estado by viewModel.uiState.collectAsState()
     var creando by remember { mutableStateOf(false) }
     var usuarioAEditar by remember { mutableStateOf<UsuarioResponse?>(null) }
+    var usuarioADesactivar by remember { mutableStateOf<UsuarioResponse?>(null) }
     var usuarioAEliminar by remember { mutableStateOf<UsuarioResponse?>(null) }
 
     LaunchedEffect(token) {
@@ -86,11 +87,28 @@ fun PantallaUsuarios(
         )
     }
 
+    usuarioADesactivar?.let { usuario ->
+        AlertDialog(
+            onDismissRequest = { usuarioADesactivar = null },
+            title = { Text("Desactivar usuario") },
+            text = { Text("La cuenta de ${usuario.nombre} quedará desactivada y no podrá iniciar sesión.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.desactivar(token, usuario.id)
+                    usuarioADesactivar = null
+                }) { Text("Desactivar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { usuarioADesactivar = null }) { Text("Cancelar") }
+            }
+        )
+    }
+
     usuarioAEliminar?.let { usuario ->
         AlertDialog(
             onDismissRequest = { usuarioAEliminar = null },
             title = { Text("Eliminar usuario") },
-            text = { Text("La cuenta de ${usuario.nombre} quedará desactivada y no podrá iniciar sesión.") },
+            text = { Text("La cuenta de ${usuario.nombre} se eliminará de forma permanente.") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.eliminar(token, usuario.id)
@@ -146,7 +164,8 @@ fun PantallaUsuarios(
                             Text(usuario.nombre, style = MaterialTheme.typography.titleMedium)
                             Text(usuario.correo, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                text = rolDesdeBackend(usuario.rol)?.etiqueta ?: usuario.rol,
+                                text = (rolDesdeBackend(usuario.rol)?.etiqueta ?: usuario.rol) +
+                                    if (usuario.activo) "" else " · Inactivo",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -158,6 +177,12 @@ fun PantallaUsuarios(
                                         usuarioAEditar = usuario
                                     }
                                 ) { Text("Editar") }
+                                if (usuario.id != idActual && usuario.activo) {
+                                    TextButton(
+                                        enabled = !estado.cargando,
+                                        onClick = { usuarioADesactivar = usuario }
+                                    ) { Text("Desactivar") }
+                                }
                                 if (usuario.id != idActual) {
                                     TextButton(
                                         enabled = !estado.cargando,

@@ -143,7 +143,8 @@ fun PantallaLogin(
                             alCambiarValor = { modeloVista.alCambiarCorreo(it) },
                             etiqueta = "Correo electrónico",
                             icono = Icons.Filled.Email,
-                            esError = errorLogin.mensajeError != null
+                            esError = errorLogin.mensajeError != null,
+                            mensajeError = errorLogin.errorCorreo
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -154,6 +155,7 @@ fun PantallaLogin(
                             etiqueta = "Contraseña",
                             icono = Icons.Filled.Lock,
                             esError = errorLogin.mensajeError != null,
+                            mensajeError = errorLogin.errorContrasena,
                             transformacionVisual = PasswordVisualTransformation()
                         )
 

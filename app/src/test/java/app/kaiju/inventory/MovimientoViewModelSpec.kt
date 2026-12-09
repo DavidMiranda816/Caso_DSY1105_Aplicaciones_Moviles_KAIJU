@@ -42,12 +42,10 @@ class MovimientoViewModelSpec : FunSpec({
         val repo = InventarioRepository(FakeProductoDao(listOf(productoBase)), FakeMovimientoDao())
         val viewModel = MovimientoViewModel(repo)
 
-        // Producto existente
         viewModel.codigoLeido("PROD-100")
         viewModel.estado.value.codigoProducto shouldBe "PROD-100"
         viewModel.estado.value.errorProducto.shouldBeNull()
 
-        // Producto no existente
         viewModel.codigoLeido("NO-EXISTE")
         viewModel.estado.value.errorProducto.shouldNotBeNull()
     }
@@ -70,14 +68,12 @@ class MovimientoViewModelSpec : FunSpec({
         viewModel.actualizarTipo(TipoMovimiento.ENTRADA)
         viewModel.actualizarCantidad("5")
 
-        // Intenta entrada con permisos solo de vendedor -> debe ser inválido
         viewModel.validarFormulario(permisosVendedor).shouldBeFalse()
+        viewModel.estado.value.errorTipo shouldBe "No tienes permisos para este tipo de movimiento"
 
-        // Cambiar a salida por venta -> debe ser válido
         viewModel.actualizarTipo(TipoMovimiento.SALIDA_VENTA)
         viewModel.validarFormulario(permisosVendedor).shouldBeTrue()
 
-        // Ajuste sin motivo -> debe ser inválido
         viewModel.actualizarTipo(TipoMovimiento.AJUSTE)
         viewModel.validarFormulario(TipoMovimiento.todos).shouldBeFalse()
         viewModel.estado.value.errorMotivo shouldBe "El ajuste requiere un motivo"
@@ -89,7 +85,7 @@ class MovimientoViewModelSpec : FunSpec({
 
         viewModel.seleccionarProducto("PROD-100")
         viewModel.actualizarTipo(TipoMovimiento.SALIDA_VENTA)
-        viewModel.actualizarCantidad("3") // Dejará el stock en 4 (menor al stockMinimo de 5)
+        viewModel.actualizarCantidad("3")
 
         viewModel.confirmarMovimiento("Vendedor1", TipoMovimiento.todos)
 
@@ -99,8 +95,26 @@ class MovimientoViewModelSpec : FunSpec({
         notificar.sku shouldBe "PROD-100"
         notificar.stock shouldBe 4
 
-        // Limpiar notificación
         viewModel.notificacionMostrada()
         viewModel.productoParaNotificar.value.shouldBeNull()
+    }
+
+    test("stockResultante calcula el stock según el tipo de movimiento") {
+        val repo = InventarioRepository(FakeProductoDao(listOf(productoBase)), FakeMovimientoDao())
+        val viewModel = MovimientoViewModel(repo)
+
+        viewModel.stockResultante.value.shouldBeNull()
+
+        viewModel.seleccionarProducto("PROD-100")
+        viewModel.actualizarCantidad("4")
+
+        viewModel.actualizarTipo(TipoMovimiento.ENTRADA)
+        viewModel.stockResultante.value shouldBe 14
+
+        viewModel.actualizarTipo(TipoMovimiento.SALIDA_VENTA)
+        viewModel.stockResultante.value shouldBe 6
+
+        viewModel.actualizarTipo(TipoMovimiento.AJUSTE)
+        viewModel.stockResultante.value shouldBe 4
     }
 })

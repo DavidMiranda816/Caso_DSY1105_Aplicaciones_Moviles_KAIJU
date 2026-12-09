@@ -16,10 +16,30 @@ class KaijuViewModel(private val repository: InventarioRepository) : ViewModel()
         productos.map { lista -> lista.map { it.categoria }.filter { it.isNotBlank() }.distinct().sorted() }
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    private val _textoBusqueda = MutableStateFlow("")
+    val textoBusqueda: StateFlow<String> = _textoBusqueda.asStateFlow()
+
+    private val _categoriaSeleccionada = MutableStateFlow<String?>(null)
+    val categoriaSeleccionada: StateFlow<String?> = _categoriaSeleccionada.asStateFlow()
+
+    val productosFiltrados: StateFlow<List<Producto>> =
+        combine(productos, _textoBusqueda, _categoriaSeleccionada) { lista, texto, categoria ->
+            lista.filter { p ->
+                (categoria == null || p.categoria == categoria) &&
+                (texto.isBlank() ||
+                    p.nombreProducto.contains(texto, ignoreCase = true) ||
+                    p.sku.contains(texto, ignoreCase = true) ||
+                    p.marca.contains(texto, ignoreCase = true))
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
     private val _estadoFormulario = MutableStateFlow(FormularioProductoEstado())
     val estadoFormulario: StateFlow<FormularioProductoEstado> = _estadoFormulario.asStateFlow()
 
     init { viewModelScope.launch { repository.sembrarSiVacio() } }
+
+    fun actualizarBusqueda(v: String) { _textoBusqueda.value = v }
+    fun seleccionarCategoria(c: String?) { _categoriaSeleccionada.value = c }
 
     fun actualizarSku(v: String) = _estadoFormulario.update { it.copy(sku = v) }
     fun actualizarNombre(v: String) = _estadoFormulario.update { it.copy(nombreProducto = v) }
@@ -114,4 +134,4 @@ class KaijuViewModel(private val repository: InventarioRepository) : ViewModel()
 
     fun estaEnAlerta(producto: Producto): Boolean =
         producto.stock <= producto.stockMinimo
-}
+}

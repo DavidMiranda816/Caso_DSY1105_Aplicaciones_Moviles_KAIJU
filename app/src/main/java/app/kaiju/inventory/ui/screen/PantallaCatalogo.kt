@@ -35,7 +35,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,19 +58,10 @@ fun PantallaCatalogo(
 ) {
     val productos by viewModel.productos.collectAsState()
     val categorias by viewModel.categorias.collectAsState()
-    var categoriaSeleccionada by rememberSaveable { mutableStateOf<String?>(null) }
+    val productosFiltrados by viewModel.productosFiltrados.collectAsState()
+    val textoBusqueda by viewModel.textoBusqueda.collectAsState()
+    val categoriaSeleccionada by viewModel.categoriaSeleccionada.collectAsState()
     var productoAEliminar by remember { mutableStateOf<Producto?>(null) }
-    var textoBusqueda by rememberSaveable { mutableStateOf("") }
-
-    val productosFiltrados = remember(productos, textoBusqueda, categoriaSeleccionada) {
-        productos.filter { p ->
-            (categoriaSeleccionada == null || p.categoria == categoriaSeleccionada) &&
-            (textoBusqueda.isBlank() ||
-                p.nombreProducto.contains(textoBusqueda, ignoreCase = true) ||
-                p.sku.contains(textoBusqueda, ignoreCase = true) ||
-                p.marca.contains(textoBusqueda, ignoreCase = true))
-        }
-    }
 
     productoAEliminar?.let { producto ->
         AlertDialog(
@@ -128,12 +118,12 @@ fun PantallaCatalogo(
         ) {
             OutlinedTextField(
                 value = textoBusqueda,
-                onValueChange = { textoBusqueda = it },
+                onValueChange = viewModel::actualizarBusqueda,
                 placeholder = { Text("Buscar por nombre, SKU, marca...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Buscar") },
                 trailingIcon = {
                     if (textoBusqueda.isNotEmpty()) {
-                        IconButton(onClick = { textoBusqueda = "" }) {
+                        IconButton(onClick = { viewModel.actualizarBusqueda("") }) {
                             Icon(Icons.Default.Clear, contentDescription = "Limpiar búsqueda")
                         }
                     }
@@ -154,13 +144,13 @@ fun PantallaCatalogo(
             ) {
                 FilterChip(
                     selected = categoriaSeleccionada == null,
-                    onClick = { categoriaSeleccionada = null },
+                    onClick = { viewModel.seleccionarCategoria(null) },
                     label = { Text("Todas") }
                 )
                 categorias.forEach { categoria ->
                     FilterChip(
                         selected = categoriaSeleccionada == categoria,
-                        onClick = { categoriaSeleccionada = categoria },
+                        onClick = { viewModel.seleccionarCategoria(categoria) },
                         label = { Text(categoria) }
                     )
                 }
@@ -201,4 +191,4 @@ fun PantallaCatalogo(
             }
         }
     }
-}
+}

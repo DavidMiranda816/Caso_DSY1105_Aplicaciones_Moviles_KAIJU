@@ -7,5 +7,7 @@ data class LoginEstado (
 )
 
 data class ErrorLogin(
+    val errorCorreo: String? = null,
+    val errorContrasena: String? = null,
     val mensajeError: String? = null
-)
+)

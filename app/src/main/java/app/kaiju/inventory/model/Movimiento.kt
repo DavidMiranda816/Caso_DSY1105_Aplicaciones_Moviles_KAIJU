@@ -1,5 +1,6 @@
 package app.kaiju.inventory.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -14,5 +15,6 @@ data class Movimiento(
     val motivo: String,
     val observacion: String = "",
     val fecha: String,
-    val usuario: String
+    val usuario: String,
+    @ColumnInfo(defaultValue = "0") val stockResultante: Int = 0
 )

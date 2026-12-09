@@ -9,6 +9,7 @@ data class FormularioMovimientoEstado(
     val ingresoManual: Boolean = false,
     val registrado: Boolean = false,
     val errorProducto: String? = null,
+    val errorTipo: String? = null,
     val errorCantidad: String? = null,
     val errorMotivo: String? = null
-)
+)

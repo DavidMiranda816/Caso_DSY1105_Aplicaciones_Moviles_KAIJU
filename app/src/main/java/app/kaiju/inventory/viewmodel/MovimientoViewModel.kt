@@ -15,6 +15,18 @@ class MovimientoViewModel(private val repository: InventarioRepository) : ViewMo
     private val _estado = MutableStateFlow(FormularioMovimientoEstado())
     val estado: StateFlow<FormularioMovimientoEstado> = _estado.asStateFlow()
 
+    val stockResultante: StateFlow<Int?> =
+        combine(productos, _estado) { lista, e ->
+            lista.find { it.sku == e.codigoProducto }?.let { producto ->
+                val cantidad = e.cantidad.toIntOrNull() ?: 0
+                when (e.tipo) {
+                    TipoMovimiento.ENTRADA -> producto.stock + cantidad
+                    TipoMovimiento.AJUSTE -> cantidad
+                    else -> producto.stock - cantidad
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     private val _productoParaNotificar = MutableStateFlow<Producto?>(null)
     val productoParaNotificar: StateFlow<Producto?> = _productoParaNotificar.asStateFlow()
 
@@ -33,7 +45,7 @@ class MovimientoViewModel(private val repository: InventarioRepository) : ViewMo
     }
 
     fun activarIngresoManualDeCodigo() = _estado.update { it.copy(ingresoManual = true) }
-    fun actualizarTipo(t: String) = _estado.update { it.copy(tipo = t, errorMotivo = null) }
+    fun actualizarTipo(t: String) = _estado.update { it.copy(tipo = t, errorTipo = null, errorMotivo = null) }
 
     fun ajustarTipoPermitido(tiposPermitidos: List<String>) {
         if (tiposPermitidos.isNotEmpty() && !tiposPermitidos.contains(_estado.value.tipo)) {
@@ -56,7 +68,7 @@ class MovimientoViewModel(private val repository: InventarioRepository) : ViewMo
             else -> null
         }
         val errorMotivo = if (e.tipo == TipoMovimiento.AJUSTE && e.motivo.isBlank()) "El ajuste requiere un motivo" else null
-        _estado.update { it.copy(errorProducto = errorProducto, errorCantidad = errorCantidad, errorMotivo = errorMotivo) }
+        _estado.update { it.copy(errorProducto = errorProducto, errorTipo = errorTipo, errorCantidad = errorCantidad, errorMotivo = errorMotivo) }
         return errorProducto == null && errorTipo == null && errorCantidad == null && errorMotivo == null
     }
 
