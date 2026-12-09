@@ -9,6 +9,7 @@ import app.kaiju.inventory.model.rolDesdeBackend
 import kotlinx.coroutines.CancellationException
 import retrofit2.Response
 
+
 class UsuarioRepository {
     private val usuarioService = RetrofitClient.usuarioService
 
