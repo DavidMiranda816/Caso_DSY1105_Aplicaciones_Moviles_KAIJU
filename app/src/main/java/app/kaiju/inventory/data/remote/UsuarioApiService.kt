@@ -3,6 +3,7 @@ package app.kaiju.inventory.data.remote
 import app.kaiju.inventory.data.model.UsuarioAltaRequest
 import app.kaiju.inventory.data.model.UsuarioResponse
 import app.kaiju.inventory.data.model.UsuarioUpdateRequest
+import retrofit2.Response
 import retrofit2.http.*
 
 interface UsuarioApiService {
@@ -27,4 +28,13 @@ interface UsuarioApiService {
         @Header("Authorization") token: String,
         @Path("id") id: Long
     )
+
+    @DELETE("api/usuarios/{id}")
+    suspend fun eliminarUsuario(
+        @Header("Authorization") token: String,
+        @Path("id") id: Long
+    ): Response<Unit>
+
+
+
 }

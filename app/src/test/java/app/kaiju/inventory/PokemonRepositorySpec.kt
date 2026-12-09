@@ -11,6 +11,8 @@ import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import io.kotest.assertions.throwables.shouldThrow
+
 
 class PokemonRepositorySpec : FunSpec({
 
@@ -35,4 +37,17 @@ class PokemonRepositorySpec : FunSpec({
         resultado.height shouldBe 4
         coVerify(exactly = 1) { mockApi.obtenerPokemon("pikachu") }
     }
+    test("PokemonRepository debe retornar error si el pokemon no existe" ){
+        val mockApi = mockk<PokeApi>()
+
+        coEvery { mockApi.obtenerPokemon(any()) } throws Exception("Pokemon no encontrado")
+
+        val repository = PokemonRepository(mockApi)
+
+        val excepcion = shouldThrow<Exception> {
+            repository.buscar("desconocido")
+        }
+        excepcion.message shouldBe "Pokemon no encontrador"
+        }
+
 })
