@@ -94,7 +94,7 @@ class UsuariosViewModel(
                             else -> "No se pudo completar la operación"
                         }
                         is IOException -> "No se pudo conectar con el backend"
-                        else -> "No se pudo completar la operación"
+                        else -> "No se pudo completar la operación, adios"
                     }
                     mostrarError(mensaje)
                 }

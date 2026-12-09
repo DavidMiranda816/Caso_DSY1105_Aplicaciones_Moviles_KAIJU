@@ -34,4 +34,6 @@ interface UsuarioApiService {
         @Header("Authorization") token: String,
         @Path("id") id: Long
     ): Response<Unit>
+
+
 }

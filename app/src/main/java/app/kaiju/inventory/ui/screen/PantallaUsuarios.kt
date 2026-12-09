@@ -234,4 +234,5 @@ private fun DialogoUsuario(
             TextButton(enabled = !cargando, onClick = onCancelar) { Text("Cancelar") }
         }
     )
+
 }
