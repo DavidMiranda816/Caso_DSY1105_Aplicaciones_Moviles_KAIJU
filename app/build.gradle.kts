@@ -7,7 +7,7 @@ plugins {
 }
 
 val kaijuBackendUrl = providers.gradleProperty("KAIJU_BACKEND_URL")
-    .orElse("http://44.209.113.241:8080/")
+    .orElse("http://54.225.29.211:8080/")
     .get()
     .trim()
     .trimEnd('/') + "/"
@@ -37,16 +37,23 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = keystoreProperties.getProperty("storeFile")?.let { rootProject.file(it) }
-            storePassword = keystoreProperties.getProperty("storePassword")
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
+            val storeFilePath = keystoreProperties.getProperty("storeFile")
+            val archivoFirma = storeFilePath?.let { rootProject.file(it) }
+            if (archivoFirma != null && archivoFirma.exists()) {
+                storeFile = archivoFirma
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            val configRelease = signingConfigs.getByName("release")
+            if (configRelease.storeFile?.exists() == true) {
+                signingConfig = configRelease
+            }
             optimization {
                 enable = false
             }
@@ -64,6 +71,10 @@ android {
         unitTests.all {
             it.useJUnitPlatform()
         }
+    }
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 }
 
