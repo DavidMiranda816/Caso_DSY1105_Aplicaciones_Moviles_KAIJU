@@ -6,12 +6,8 @@
 .externalNativeBuild
 .cxx
 .DS_Store
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.idea/
+/.idea/
 keystore.properties
 *.jks
 *.keystore
