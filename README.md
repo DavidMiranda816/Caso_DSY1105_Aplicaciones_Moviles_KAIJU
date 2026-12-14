@@ -46,15 +46,15 @@ Desde **Usuarios**, un administrador puede listar cuentas activas e inactivas de
 
 [Backend compartido de Veterinaria San Marcos](https://github.com/DavidMiranda816/Caso-DSY1104-Fullstack-Veterinaria-San-Marco-Backend)
 
-| Método y ruta | Uso en Kaiju |
-|---|---|
-| `POST /api/v1/auth/login` | Obtiene el token y el perfil de la cuenta. |
-| `GET /api/v1/usuarios` | Lista usuarios activos e inactivos con el token de administrador. |
-| `POST /api/v1/usuarios` | Crea un usuario con nombre, correo, contraseña y rol. |
-| `PUT /api/v1/usuarios/{id}` | Edita nombre y correo. |
+| Método y ruta | Uso en Kaiju                                                             |
+|---|--------------------------------------------------------------------------|
+| `POST /api/v1/auth/login` | Obtiene el token y el perfil de la cuenta.                               |
+| `GET /api/v1/usuarios` | Lista usuarios activos e inactivos con el token de administrador.        |
+| `POST /api/v1/usuarios` | Crea un usuario con nombre, correo, contraseña y rol.                    |
+| `PUT /api/v1/usuarios/{id}` | Edita nombre y correo.                                                   |
 | `PATCH /api/v1/usuarios/{id}/desactivar` | Quita una cuenta del listado activo e impide que vuelva a iniciar sesión. |
-| `DELETE /api/v1/usuarios/{id}` | Elimina físicamente una cuenta de usuario del sistema. |
-| `GET https://pokeapi.co/api/v2/pokemon/pikachu` | Muestra la ficha de Pikachu en la pantalla oculta. |
+| `DELETE /api/v1/usuarios/{id}` | Eliminación anonimizada de una cuenta de usuario del sistema.            |
+| `GET https://pokeapi.co/api/v2/pokemon/pikachu` | Muestra la ficha de Pikachu en la pantalla oculta.                       |
 
 ## Decisiones del equipo
 
