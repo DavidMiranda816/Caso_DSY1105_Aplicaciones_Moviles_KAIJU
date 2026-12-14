@@ -7,7 +7,7 @@ plugins {
 }
 
 val kaijuBackendUrl = providers.gradleProperty("KAIJU_BACKEND_URL")
-    .orElse("http://54.225.29.211:8080/")
+    .orElse("http://52.86.141.38:8080/")
     .get()
     .trim()
     .trimEnd('/') + "/"
