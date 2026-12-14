@@ -91,7 +91,7 @@ Paleta propia en `ui/theme` (morado como color principal, amarillo y naranjo par
 
 ## Diseño y planificación
 - Diseño (sketch, wireframe y mockup): [Carpeta de Drive del equipo](https://drive.google.com/drive/folders/1XL4gLUkanAdTLWINhARqaPNu_OugBA-n?usp=sharing)
-- Planificación: [Tablero de Trello](https://trello.com/b/HXUx1zm2/tablero-trello)
+- Planificación: [Tablero de Trello](https://trello.com/invite/b/6ab3e97053361102692938d8/ATTIbe11630121b1fd0cd410db786286dc784F29888F/tablero-trello)
 
 ## APK Firmado y Llave JKS (Keystore)
 - [Carpeta de Google Drive (Apk + Firma y Evidencias)](https://drive.google.com/drive/folders/1KN811Uie2XbZbhIpw1NTTIwqb1BznPO7?usp=drive_link): Contiene el archivo `app-release.apk` compilado y firmado, junto con la llave de firmas `.jks` (`mi_llave`) y las capturas de evidencia de firma.
