@@ -97,6 +97,6 @@ Paleta propia en `ui/theme` (morado como color principal, amarillo y naranjo par
 - Planificación: [Tablero de Trello](https://trello.com/invite/b/6ab3e97053361102692938d8/ATTIbe11630121b1fd0cd410db786286dc784F29888F/tablero-trello)
 
 ## APK Firmado y Llave JKS (Keystore)
-- [Carpeta de Google Drive (Apk + Firma y Evidencias)](https://drive.google.com/drive/folders/1KN811Uie2XbZbhIpw1NTTIwqb1BznPO7?usp=drive_link): Contiene el archivo `app-release.apk` compilado y firmado, junto con la llave de firmas `.jks` (`mi_llave`) y las capturas de evidencia de firma.
+- [Carpeta de Google Drive (Apk)](https://drive.google.com/drive/folders/1mmpF2u2j45lVmKgGUeLqqSFleerwJnEs?usp=drive_link): Contiene el archivo `app-release.apk` compilado y firmado, se ajuntada captura de evidencia de firman.
 
 ![Evidencia Firma APK y Llave JKS](Evidencia_FirmaAPK.PNG)
