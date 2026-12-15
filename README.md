@@ -89,6 +89,9 @@ Paleta propia en `ui/theme` (morado como color principal, amarillo y naranjo par
 5. Ejecuta la app e inicia sesión con la cuenta de administrador. En **Usuarios**, crea un vendedor, edita su nombre, cierra sesión y prueba la nueva cuenta. Vuelve al administrador, desactiva una segunda cuenta de prueba y comprueba que el login de esa cuenta se rechaza.
 6. Ejecuta `./gradlew testDebugUnitTest` para ejecutar las 44 pruebas unitarias (con >80% de cobertura) y, con el emulador iniciado, `./gradlew connectedDebugAndroidTest`.
 
+## Carpeta VIDEOS del proyecto
+- [Carpeta de Google Drive del proyecto](https://drive.google.com/drive/folders/1ptCCqPnMBgb-DIEk46-VKyrubZctJwmB?usp=drive_link)
+
 ## Diseño y planificación
 - Diseño (sketch, wireframe y mockup): [Carpeta de Drive del equipo](https://drive.google.com/drive/folders/1XL4gLUkanAdTLWINhARqaPNu_OugBA-n?usp=sharing)
 - Planificación: [Tablero de Trello](https://trello.com/invite/b/6ab3e97053361102692938d8/ATTIbe11630121b1fd0cd410db786286dc784F29888F/tablero-trello)
